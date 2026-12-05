@@ -589,12 +589,12 @@ struct EditListView: View {
             HStack {
                 Button("Missed Filler (F)") { model.addManual(cut: false, kind: .filler) }.disabled(sel.track == nil)
                 Menu("Mute as…") {
-                    ForEach(ReviewEdit.Kind.allCases.filter { ![.falseStart, .repeatPhrase, .flaggedWord, .restart, .editCue, .contentTrim].contains($0) }, id: \.self) { kind in
+                    ForEach(MultitrackEditorModel.muteAsKinds, id: \.self) { kind in
                         Button(kind == .manual ? "Other (M)" : kind.title) { model.addManual(cut: false, kind: kind) }
                     }
                 } primaryAction: { model.addManual(cut: false) }
                 .disabled(sel.track == nil)
-                .help("Mute this on its track and say what it is (click: Other; arrow: choose Noise, Cough/sneeze, …)")
+                .help("Mute this on its track and say what it is (click: Other; arrow: choose Noise, Cough/sneeze, Pop, …)")
                 Button("Cut (X)") { model.addManual(cut: true) }
             }
             Text("Saved as a label: a missed filler teaches the model what it should have found. Cuts can be typed as False start or Repeat after adding.")
